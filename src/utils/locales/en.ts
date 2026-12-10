@@ -10,7 +10,7 @@ export default {
   sonoraKmpDesc:
     "A private, offline-first music player for Android built natively with Kotlin, Jetpack Compose, and Material 3 Expressive.",
   newestBadge: "Newest",
-  visitWebsite: "sonora.yurtemre.de",
+  visitWebsite: "Visit website",
   learnMore: "Project details",
   woautoDesc: "Never lose sight of your car parking ever again.",
   parenDesc:
