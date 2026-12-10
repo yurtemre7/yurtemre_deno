@@ -325,7 +325,7 @@ export default function PortfolioHome(props: PortfolioHomeProps) {
 
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <a
-                    href="https://sonora.yurtemre.de"
+                    href="https://yurtemre7.github.io/SonoraKMP/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="site-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-medium"

@@ -10,7 +10,7 @@ export default {
   sonoraKmpDesc:
     "Kotlin・Jetpack Compose・Material 3 Expressiveでネイティブ開発された、Android向けプライベート・オフライン音楽プレーヤー。",
   newestBadge: "最新",
-  visitWebsite: "sonora.yurtemre.de",
+  visitWebsite: "公式サイトを見る",
   learnMore: "詳細を見る",
   woautoDesc: "駐車した場所を二度と見失いません。",
   parenDesc: "休暇を楽しみ、現地通貨を手元に簡単に管理しましょう。",

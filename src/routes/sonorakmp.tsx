@@ -1,4 +1,4 @@
-const SONORA_WEB_URL = "https://sonora.yurtemre.de";
+const SONORA_WEB_URL = "https://yurtemre7.github.io/SonoraKMP/";
 const SONORA_GITHUB_URL = "https://github.com/yurtemre7/SonoraKMP";
 const SONORA_RELEASES_URL =
   "https://github.com/yurtemre7/SonoraKMP/releases/latest";
@@ -75,7 +75,7 @@ export default function SonoraKMP() {
                 rel="noopener noreferrer"
                 className="site-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold"
               >
-                <span>sonora.yurtemre.de</span>
+                <span>Visit website</span>
                 <span aria-hidden="true">→</span>
               </a>
               <a
