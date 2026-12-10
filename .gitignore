@@ -5,9 +5,12 @@
 .env.production.local
 .env.local
 
-# Fresh build directory
-_fresh/
-# npm + other dependencies
-node_modules/
-vendor/
+# Build outputs
+dist/
+.output/
+.nitro/
+.vercel/
 
+# Dependencies
+node_modules/
+.vercel

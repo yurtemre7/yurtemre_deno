@@ -74,6 +74,9 @@ export default function PortfolioHome(props: PortfolioHomeProps) {
 
   function handleLanguageChange(newLang: string) {
     language.value = newLang;
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = newLang;
+    }
   }
 
   return (
