@@ -1,17 +1,23 @@
-# yurtemre fresh project
+# yurtemre
 
-Your new Fresh project is ready to go. You can follow the Fresh "Getting
-Started" guide here: https://fresh.deno.dev/docs/getting-started
+Personal portfolio and tools website built with Preact, Vite, Nitro, and Tailwind CSS, configured for deployment on Vercel.
 
-### Usage
+## Development
 
-Make sure to install Deno:
-https://docs.deno.com/runtime/getting_started/installation
+Install dependencies and start the development server:
 
-Then start the project in development mode:
-
-```
-deno task dev
+```bash
+npm install
+npm run dev
 ```
 
-This will watch the project directory and restart as necessary.
+## Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Deploying to Vercel
+
+Import this repository in Vercel (or run `vercel` with the Vercel CLI). Vercel automatically detects the Vite + Nitro setup, runs `npm run build`, and deploys the SSR functions and static assets from `public/` with zero extra configuration.

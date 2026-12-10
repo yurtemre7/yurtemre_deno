@@ -1,8 +1,22 @@
 import { useEffect, useState } from "preact/hooks";
 
+interface Flake {
+  left: string;
+  duration: number;
+  animationDuration: string;
+  opacity: number;
+  scale: number;
+  fontSize: string;
+  animationDelay: string;
+  topStart: string;
+  char: string;
+}
+
 export default function SeasonalBackground() {
   const EMOJI_COUNT = 12;
   const [documentHeight, setDocumentHeight] = useState(0);
+  const [viewportHeight, setViewportHeight] = useState(0);
+  const [flakes, setFlakes] = useState<Flake[]>([]);
 
   const emoji = (): string => {
     const today = new Date();
@@ -32,8 +46,30 @@ export default function SeasonalBackground() {
   };
 
   useEffect(() => {
+    const generateRandomEmoji = (): Flake => {
+      const duration = 10 + Math.random() * 12; // seconds
+      const scale = 0.35 + Math.random() * 0.85;
+      return {
+        left: Math.random() * 100 + "vw",
+        duration,
+        animationDuration: `${duration}s`,
+        // a bit more transparent to make it less crowdy
+        opacity: 0.15 + Math.random() * 0.35,
+        scale,
+        fontSize: `${8 + Math.random() * 28}px`,
+        // negative delay so flakes are staggered across the animation timeline
+        animationDelay: `-${Math.random() * duration}s`,
+        // start slightly off-screen above
+        topStart: `-${30 + Math.random() * 70}vh`,
+        char: emoji(),
+      };
+    };
+
+    setFlakes(Array.from({ length: EMOJI_COUNT }, () => generateRandomEmoji()));
+
     const updateHeight = () => {
       setDocumentHeight(document.documentElement.scrollHeight);
+      setViewportHeight(globalThis.innerHeight || 0);
     };
 
     updateHeight();
@@ -57,54 +93,33 @@ export default function SeasonalBackground() {
     };
   }, []);
 
-  const generateRandomEmoji = () => {
-    const duration = 10 + Math.random() * 12; // seconds
-    const scale = 0.35 + Math.random() * 0.85;
-    return {
-      left: Math.random() * 100 + "vw",
-      duration,
-      animationDuration: `${duration}s`,
-      // a bit more transparent to make it less crowdy
-      opacity: 0.15 + Math.random() * 0.35,
-      scale,
-      fontSize: `${8 + Math.random() * 28}px`,
-      // negative delay so flakes are staggered across the animation timeline
-      animationDelay: `-${Math.random() * duration}s`,
-      // start slightly off-screen above
-      topStart: `-${30 + Math.random() * 70}vh`,
-    };
-  };
-
   return (
     <div
       aria-hidden="true"
       className="fixed inset-0 overflow-hidden pointer-events-none"
       style={{ height: `${documentHeight}px` }}
     >
-      {Array.from({ length: EMOJI_COUNT }).map((_, index) => {
-        const flake = generateRandomEmoji();
-        return (
-          <div
-            key={index}
-            className="snowflake fixed text-white"
-            style={{
-              left: flake.left,
-              top: flake.topStart,
-              opacity: flake.opacity,
-              fontSize: flake.fontSize,
-              animation: `fall linear infinite`,
-              animationDuration: flake.animationDuration,
-              animationDelay: flake.animationDelay,
-              // keep scale available to the keyframes via a CSS variable
-              transform: `translateY(0) scale(${flake.scale})`,
-              // @ts-ignore - set CSS variable inline
-              ["--flake-scale"]: String(flake.scale),
-            } as unknown as Record<string, string | number>}
-          >
-            {emoji}
-          </div>
-        );
-      })}
+      {flakes.map((flake, index) => (
+        <div
+          key={index}
+          className="snowflake fixed text-white"
+          style={{
+            left: flake.left,
+            top: flake.topStart,
+            opacity: flake.opacity,
+            fontSize: flake.fontSize,
+            animation: `fall linear infinite`,
+            animationDuration: flake.animationDuration,
+            animationDelay: flake.animationDelay,
+            // keep scale available to the keyframes via a CSS variable
+            transform: `translateY(0) scale(${flake.scale})`,
+            // @ts-ignore - set CSS variable inline
+            ["--flake-scale"]: String(flake.scale),
+          } as unknown as Record<string, string | number>}
+        >
+          {flake.char}
+        </div>
+      ))}
 
       <style>
         {`
@@ -114,7 +129,7 @@ export default function SeasonalBackground() {
             }
             100% {
               transform: translateY(${
-          documentHeight + globalThis.innerHeight
+          documentHeight + viewportHeight
         }px) rotate(360deg) scale(var(--flake-scale, 1));
             }
           }

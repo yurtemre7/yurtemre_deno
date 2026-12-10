@@ -1,12 +1,11 @@
 import CountdownClock from "@/islands/CountdownClock.tsx";
-import { define } from "../utils.ts";
 
 const parenAppleDownloadURL =
   "https://apps.apple.com/us/app/paren/id6578395712";
 const parenGoogleDownloadURL =
   "https://play.google.com/store/apps/details?id=de.emredev.paren";
 
-export default define.page(function Paren() {
+export default function Paren() {
   const vacationJapan = new Date(2024, 8, 27, 13, 10);
   const vacationJapan2 = new Date(2025, 8, 10, 15, 50);
   const vacationJapan3 = new Date(2026, 8, 6, 12, 0);
@@ -81,4 +80,4 @@ export default define.page(function Paren() {
       </div>
     </div>
   );
-});
+}

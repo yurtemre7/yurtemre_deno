@@ -1,7 +1,7 @@
 import { useMemo } from "preact/hooks";
-import { define } from "../utils.ts";
 import { FastingProgress, getBerlinNow } from "../islands/FastingProgress.tsx";
 import CountdownClock from "../islands/CountdownClock.tsx";
+import { fasting27Csv as fastingCsv } from "../data/fasting27.ts";
 
 // ============================================================================
 // Types
@@ -33,7 +33,6 @@ interface FastingData {
 // Constants
 // ============================================================================
 
-const CSV_PATH = "./static/fasting27.csv";
 const RAMADAN_START_2027 = new Date(2027, 1, 8, 0, 0, 0);
 const LAYLATUL_QADR_INDEX = 25; // 26th day (0-indexed = 25)
 
@@ -169,7 +168,7 @@ function MosqueImage() {
     <div className="group flex flex-col gap-3">
       <img
         className="rounded-xl shadow-lg transition-all duration-500 ease-in-out transform group-hover:scale-105 group-hover:shadow-2xl max-h-100 lg:max-h-125 object-cover"
-        src="./hamidiye_mosque.jpg"
+        src="/hamidiye_mosque.jpg"
         alt="Hamidiye Moschee in Istanbul"
         loading="lazy"
         width="600"
@@ -186,12 +185,11 @@ function MosqueImage() {
 // Main Page Component
 // ============================================================================
 
-export default define.page(function FastingPage(_props) {
-  // Load and parse CSV data on the server
+export default function FastingPage({ nowMs }: { nowMs?: number }) {
+  // Parse bundled CSV data
   const fastingData = useMemo(() => {
     try {
-      const csvContent = Deno.readTextFileSync(CSV_PATH);
-      return parseFastingCSV(csvContent);
+      return parseFastingCSV(fastingCsv);
     } catch (error) {
       console.error("Failed to load fasting data:", error);
       return { byDate: new Map(), days: [] };
@@ -199,7 +197,7 @@ export default define.page(function FastingPage(_props) {
   }, []);
 
   // Get current Berlin time
-  const now = getBerlinNow();
+  const now = getBerlinNow(nowMs);
   const todayKey = formatDateKey(now);
 
   // Find today's fasting day
@@ -334,4 +332,4 @@ export default define.page(function FastingPage(_props) {
       </main>
     </div>
   );
-});
+}

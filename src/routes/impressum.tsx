@@ -1,6 +1,4 @@
-import { define } from "../utils.ts";
-
-export default define.page(function Impressum() {
+export default function Impressum() {
   return (
     <div>
       <nav className="p-4">
@@ -40,4 +38,4 @@ export default define.page(function Impressum() {
       </div>
     </div>
   );
-});
+}

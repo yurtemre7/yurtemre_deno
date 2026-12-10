@@ -1,6 +1,4 @@
-import { define } from "../utils.ts";
-
-export default define.page(function SteelMouse() {
+export default function SteelMouse() {
   return (
     <div>
       <nav className="p-4">
@@ -126,4 +124,4 @@ export default define.page(function SteelMouse() {
       </div>
     </div>
   );
-});
+}

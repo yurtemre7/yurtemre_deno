@@ -73,11 +73,10 @@ export function getBerlinOffset(date: Date): number {
 /**
  * Get current date in Berlin timezone
  */
-export function getBerlinNow(): Date {
-  const utc = Date.now();
-  const offset = getBerlinOffset(new Date(utc));
+export function getBerlinNow(utcMs: number = Date.now()): Date {
+  const offset = getBerlinOffset(new Date(utcMs));
   // console.log("Offset: ", offset);
-  const today = new Date(utc + offset * 3600000);
+  const today = new Date(utcMs + offset * 3600000);
   // console.log(today.getTime());
   return today;
 }

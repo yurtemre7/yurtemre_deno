@@ -1,42 +1,63 @@
-import { Head } from "fresh/runtime";
-import FujiBG from "../islands/FujiBg.tsx";
-import { define } from "../utils.ts";
+import FujiBG from "./islands/FujiBg.tsx";
+import Home from "./routes/index.tsx";
+import Paren from "./routes/paren.tsx";
+import SteelMouse from "./routes/steelmouse.tsx";
+import FastingPage from "./routes/fasting.tsx";
+import Impressum from "./routes/impressum.tsx";
+import Datenschutz from "./routes/datenschutz.tsx";
+import ErrorPage from "./routes/_error.tsx";
 
-export default define.page(function App({ Component, url, state }) {
-  // console.log(req.headers);
-  const description =
-    "Portfolio of Emre Yurtseven — mobile & web developer focusing on Flutter, TypeScript and modern front-end development.";
+export interface AppProps {
+  pathname: string;
+  language: string;
+  nowMs: number;
+}
+
+export function normalizePathname(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    return pathname.slice(0, -1);
+  }
+  return pathname || "/";
+}
+
+export function isKnownRoute(pathname: string): boolean {
+  const normalized = normalizePathname(pathname);
   return (
-    <html
-      lang={state.language}
-      className="bg-[#272526] text-white"
-    >
-      <Head>
-        {/* Character encoding should be first */}
-        <meta charset="utf-8" />
+    normalized === "/" ||
+    normalized === "/paren" ||
+    normalized === "/steelmouse" ||
+    normalized === "/fasting" ||
+    normalized === "/impressum" ||
+    normalized === "/datenschutz"
+  );
+}
 
-        {/* Viewport and mobile settings */}
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta
-          name="apple-mobile-web-app-status-bar-style"
-          content="black-translucent"
-        />
+function RouteContent({ pathname, language, nowMs }: AppProps) {
+  switch (normalizePathname(pathname)) {
+    case "/":
+      return <Home language={language} />;
+    case "/paren":
+      return <Paren />;
+    case "/steelmouse":
+      return <SteelMouse />;
+    case "/fasting":
+      return <FastingPage nowMs={nowMs} />;
+    case "/impressum":
+      return <Impressum />;
+    case "/datenschutz":
+      return <Datenschutz />;
+    default:
+      return <ErrorPage status={404} />;
+  }
+}
 
-        {/* Title and description for SEO */}
-        <title>{url.host}</title>
-        <meta name="description" content={description} />
+export function App({ pathname, language, nowMs }: AppProps) {
+  const currentYear = new Date(nowMs).getFullYear();
 
-        {/* Favicon */}
-        <link rel="icon" href="/favicon.ico" />
-
-        {/* Theme and other meta */}
-        <meta name="theme-color" content="#121212" />
-      </Head>
-      <body className="min-h-screen">
-        <FujiBG />
-        <Component />
-      </body>
+  return (
+    <>
+      <FujiBG />
+      <RouteContent pathname={pathname} language={language} nowMs={nowMs} />
       {/* Footer */}
       <footer className="md:py-8 p-2">
         <div className="container mx-auto px-4 flex flex-col items-center space-y-6">
@@ -111,14 +132,6 @@ export default define.page(function App({ Component, url, state }) {
             >
               Datenschutzerklärung
             </a>
-            {
-              /*
-            <div className="absolute bottom-0 right-0 opacity-50 md:p-8 p-2">
-          <a href="https://pixabay.com/de/photos/berg-fuji-tanuki-see-571387/">
-            berg-fuji-tanuki-see
-          </a>
-        </div> */
-            }
             <a
               href="https://pixabay.com/de/photos/berg-fuji-tanuki-see-571387/"
               className="text-xs md:text-sm transition-colors"
@@ -133,10 +146,10 @@ export default define.page(function App({ Component, url, state }) {
             </a>
           </div>
           <p className="text-xs md:text-sm">
-            Emre Yurtseven © 2020 - {new Date().getFullYear()}
+            Emre Yurtseven © 2020 - {currentYear}
           </p>
         </div>
       </footer>
-    </html>
+    </>
   );
-});
+}
