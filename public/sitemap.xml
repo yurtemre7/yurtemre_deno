@@ -5,6 +5,10 @@
     <priority>1.00</priority>
   </url>
   <url>
+    <loc>https://yurtemre.de/sonorakmp</loc>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://yurtemre.de/paren</loc>
     <priority>0.80</priority>
   </url>

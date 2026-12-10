@@ -39,3 +39,37 @@ p {
 img {
   pointer-events: none;
 }
+
+/* Reusable button styles matching site theme (#272526 + #E53E3E + #E2E8F0) */
+a.site-btn-primary {
+  background-color: #e53e3e;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+a.site-btn-primary:hover {
+  background-color: #c53030;
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+a.site-btn-secondary {
+  background-color: transparent;
+  color: #e2e8f0;
+  border: 1px solid rgba(226, 232, 240, 0.25);
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+a.site-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-color: rgba(226, 232, 240, 0.45);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+
+

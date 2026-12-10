@@ -1,11 +1,18 @@
 import { renderToString } from "preact-render-to-string";
-import { App, isKnownRoute, type AppProps } from "./App.tsx";
+import {
+  App,
+  isKnownRoute,
+  normalizePathname,
+  type AppProps,
+} from "./App.tsx";
 import { resolveLanguage } from "./utils/language.ts";
 import clientAssets from "./entry-client?assets=client";
 import serverAssets from "./entry-server?assets=ssr";
 
 const DESCRIPTION =
   "Portfolio of Emre Yurtseven — mobile & web developer focusing on Flutter, TypeScript and modern front-end development.";
+const SONORA_DESCRIPTION =
+  "SonoraKMP — a private, offline-first music player for Android built with Kotlin, Jetpack Compose, and Material 3 Expressive.";
 
 function serializeInitialData(data: AppProps): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
@@ -21,7 +28,11 @@ export default {
     const acceptLanguage = req.headers.get("accept-language") || "";
     const language = resolveLanguage(url, acceptLanguage);
     const nowMs = Date.now();
-    const status = isKnownRoute(url.pathname) ? 200 : 404;
+    const normalizedPath = normalizePathname(url.pathname);
+    const status = isKnownRoute(normalizedPath) ? 200 : 404;
+    const isSonora = normalizedPath === "/sonorakmp";
+    const title = isSonora ? `SonoraKMP — ${host}` : host;
+    const description = isSonora ? SONORA_DESCRIPTION : DESCRIPTION;
 
     const initialData: AppProps = {
       pathname: url.pathname,
@@ -50,8 +61,8 @@ export default {
             />
 
             {/* Title and description for SEO */}
-            <title>{host}</title>
-            <meta name="description" content={DESCRIPTION} />
+            <title>{title}</title>
+            <meta name="description" content={description} />
 
             {/* Favicon */}
             <link rel="icon" href="/favicon.ico" />

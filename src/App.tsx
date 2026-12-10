@@ -1,5 +1,6 @@
 import FujiBG from "./islands/FujiBg.tsx";
 import Home from "./routes/index.tsx";
+import SonoraKMP from "./routes/sonorakmp.tsx";
 import Paren from "./routes/paren.tsx";
 import SteelMouse from "./routes/steelmouse.tsx";
 import FastingPage from "./routes/fasting.tsx";
@@ -24,6 +25,7 @@ export function isKnownRoute(pathname: string): boolean {
   const normalized = normalizePathname(pathname);
   return (
     normalized === "/" ||
+    normalized === "/sonorakmp" ||
     normalized === "/paren" ||
     normalized === "/steelmouse" ||
     normalized === "/fasting" ||
@@ -36,6 +38,8 @@ function RouteContent({ pathname, language, nowMs }: AppProps) {
   switch (normalizePathname(pathname)) {
     case "/":
       return <Home language={language} />;
+    case "/sonorakmp":
+      return <SonoraKMP />;
     case "/paren":
       return <Paren />;
     case "/steelmouse":
@@ -92,6 +96,14 @@ export function App({ pathname, language, nowMs }: AppProps) {
               className="text-lg transition-colors"
             >
               Telegram
+            </a>
+            <a
+              href="/sonorakmp"
+              target="_self"
+              rel="noopener noreferrer"
+              className="text-lg transition-colors"
+            >
+              SonoraKMP
             </a>
             <a
               href="/paren"

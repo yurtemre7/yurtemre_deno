@@ -8,6 +8,10 @@ export type Translations = {
     experience: string;
     projects: string;
     blog: string;
+    sonoraKmpDesc: string;
+    newestBadge: string;
+    visitWebsite: string;
+    learnMore: string;
     woautoDesc: string;
     parenDesc: string;
     steelMouseDesc: string;

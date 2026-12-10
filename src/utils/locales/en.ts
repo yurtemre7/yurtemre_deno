@@ -7,6 +7,11 @@ export default {
   experience: "Work Experience",
   projects: "Projects",
   blog: "Blog",
+  sonoraKmpDesc:
+    "A private, offline-first music player for Android built natively with Kotlin, Jetpack Compose, and Material 3 Expressive.",
+  newestBadge: "Newest",
+  visitWebsite: "sonora.yurtemre.de",
+  learnMore: "Project details",
   woautoDesc: "Never lose sight of your car parking ever again.",
   parenDesc:
     "Enjoy your vacation and keep the local currency ready at your fingertips.",
