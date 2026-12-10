@@ -299,6 +299,58 @@ export default function PortfolioHome(props: PortfolioHomeProps) {
             <h1 className="text-2xl font-semibold mb-6">
               {t.projects}
             </h1>
+            {/* Featured Project Row: SonoraKMP */}
+            <div className="mb-6 p-5 sm:p-6 rounded-lg border border-white/10 bg-white/[0.03] hover:border-white/20 transition-colors">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className="font-semibold uppercase tracking-wider text-[#E53E3E]">
+                      {t.newestBadge}
+                    </span>
+                    <span className="text-[#A0AEC0]">
+                      · Android · Kotlin · Jetpack Compose
+                    </span>
+                  </div>
+                  <a
+                    href="/sonorakmp"
+                    target="_self"
+                    className="text-2xl font-semibold tracking-tight inline-block transition-colors"
+                  >
+                    SonoraKMP
+                  </a>
+                  <p className="text-sm sm:text-base max-w-xl">
+                    {t.sonoraKmpDesc}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <a
+                    href="https://sonora.yurtemre.de"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="site-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-medium"
+                  >
+                    <span>{t.visitWebsite}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a
+                    href="/sonorakmp"
+                    className="site-btn-secondary inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-medium"
+                  >
+                    <span>{t.learnMore}</span>
+                  </a>
+                  <a
+                    href="https://github.com/yurtemre7/SonoraKMP"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm"
+                  >
+                    {t.github}
+                  </a>
+                </div>
+              </div>
+            </div>
+
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
               <div className="p-4 rounded-lg">
                 <a

@@ -7,6 +7,11 @@ export default {
   experience: "Çalışma Deneyimi",
   projects: "Projeler",
   blog: "Blog",
+  sonoraKmpDesc:
+    "Kotlin, Jetpack Compose ve Material 3 Expressive ile yerel olarak geliştirilmiş, Android için gizlilik odaklı çevrimdışı müzik çalar.",
+  newestBadge: "En Yeni",
+  visitWebsite: "sonora.yurtemre.de",
+  learnMore: "Proje detayları",
   woautoDesc: "Araba park yerinizi bir daha asla kaybetmeyin.",
   parenDesc:
     "Tatilinizin keyfini çıkarın ve yerel para birimini elinizin altında tutun.",
